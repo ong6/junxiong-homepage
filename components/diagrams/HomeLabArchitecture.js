@@ -21,12 +21,12 @@ export const meta = {
 };
 
 // 8px grid. Columns: who 40–200, way in (chips) centred on 280, small server
-// 448–760 (nodes 472–736), storage and models 832–1080, model bus at 792.
+// 448–760 (nodes 464–744), storage and models 832–1080, model bus at 792.
 const WHO_X = 40;
 const WHO_W = 160;
 const SERVER = { x: 448, y: 88, w: 312, h: 424 };
-const APP_X = 472;
-const APP_W = 264;
+const APP_X = 464;
+const APP_W = 280;
 const RIGHT_X = 832;
 const RIGHT_W = 248;
 const TRUNK = 792;

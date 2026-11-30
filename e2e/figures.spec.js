@@ -101,16 +101,29 @@ test("/trading-engine: selecting a box shows its note beside it, and site figure
 	await expect(figure.getByRole("button", { name: /Clear selection/ })).toHaveCount(0);
 
 	const node = figure.getByRole("button", { name: "deploy gate, fingerprint = registered" });
-	const box = await node.boundingBox();
+	// Let the scroll-in entrance finish (finite animations only; the packets
+	// loop forever), or under load the first measurement catches it mid-slide.
+	await figure.evaluate((el) =>
+		Promise.all(
+			el
+				.getAnimations({ subtree: true })
+				.filter((a) => a.effect?.getComputedTiming().iterations !== Infinity)
+				.map((a) => a.finished.catch(() => {})),
+		),
+	);
+	// Positions are read against the figure, not the viewport: a late page
+	// scroll or layout shift above it is not the drawing moving.
+	const offset = async () => (await node.boundingBox()).y - (await figure.boundingBox()).y;
+	const before = await offset();
 	await node.click();
 	const note = figure.locator(".uipack__note");
 	await expect(note).toBeVisible();
 	await expect(note).toContainText("refuses a deploy whose code no longer matches");
 	// The note sits against the box and the drawing does not move.
-	const n = await note.boundingBox();
+	const [n, box] = [await note.boundingBox(), await node.boundingBox()];
 	expect(n.y + n.height).toBeLessThanOrEqual(box.y);
 	expect(box.y - (n.y + n.height)).toBeLessThan(16);
-	expect(Math.abs((await node.boundingBox()).y - box.y)).toBeLessThan(2);
+	expect(Math.abs((await offset()) - before)).toBeLessThan(2);
 	await node.click();
 	await expect(note).toHaveCount(0);
 });

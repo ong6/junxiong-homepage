@@ -23,7 +23,7 @@ export const meta = {
 
 export function Wide({ id }) {
 	const changeToReview = [
-		[184, 132],
+		[192, 132],
 		[248, 132],
 	];
 	const reviewToReplay = [
@@ -61,12 +61,12 @@ export function Wide({ id }) {
 		<>
 			<Defs id={id} />
 
-			<Lane x={40} w={144} y={40} title="Change" />
+			<Lane x={40} w={152} y={40} title="Change" />
 			<Lane x={232} w={304} y={40} title="Before deploy" />
 			<Lane x={584} w={304} y={40} title="Live" />
-			<Lane x={912} w={176} y={40} title="After each run" />
+			<Lane x={912} w={184} y={40} title="After each run" />
 
-			<Node x={40} y={104} w={144} h={56} label="code change" sub="its own branch" icon="git" hint="Every fix or feature is built on its own branch, away from the running engine." flow="ship" />
+			<Node x={40} y={104} w={152} h={56} label="code change" sub="its own branch" icon="git" hint="Every fix or feature is built on its own branch, away from the running engine." flow="ship" />
 			<Connector points={changeToReview} defs={id} kind="change" flow="ship" />
 			<Packet points={changeToReview} kind="change" dur={1.2} flow="ship" />
 
@@ -95,9 +95,9 @@ export function Wide({ id }) {
 
 			<Connector points={snapshotToMonitor} defs={id} kind="response" flow="ship" />
 			<Packet points={snapshotToMonitor} kind="response" dur={1.2} flow="ship" />
-			<Node x={912} y={344} w={176} h={56} label="invariant monitor" sub="watch-only for now" size={11} subSize={10} icon="warning" hint="Checks rules that must always hold: prices, positions, cash and results agree with each other. It runs beside the engine in watch-only mode first, with each known exception given an expiry date." flow="ship" />
+			<Node x={912} y={344} w={184} h={56} label="invariant monitor" sub="watch-only for now" size={11} subSize={10} icon="warning" hint="Checks rules that must always hold: prices, positions, cash and results agree with each other. It runs beside the engine in watch-only mode first, with each known exception given an expiry date." flow="ship" />
 			<Connector points={monitorToReports} defs={id} kind="response" flow="ship" />
-			<Node x={912} y={264} w={176} h={56} label="reports" sub="read the snapshot" size={11} subSize={10} icon="chart" hint="Portfolio reports and the status page are built from the checked snapshot." flow="ship" />
+			<Node x={912} y={264} w={184} h={56} label="reports" sub="read the snapshot" size={11} subSize={10} icon="chart" hint="Portfolio reports and the status page are built from the checked snapshot." flow="ship" />
 		</>
 	);
 }
