@@ -15,8 +15,9 @@ const formatDate = (iso) => {
 // The newest articles on notes.junxiong.dev, as links out. Not a blog: the
 // writing lives on the notes site; this is a ruled list in the Links out
 // grammar (date, title, one line, the arrow flush with the rule).
-export default function RecentWriting() {
-	const notes = latestNotes(4);
+// `notes` comes from the homepage's getStaticProps (the live feed); without
+// it, the committed snapshot is used.
+export default function RecentWriting({ notes = latestNotes(4) }) {
 	return (
 		<section id="writing" aria-labelledby="writing-heading" className={styles.section}>
 			<Eyebrow>Notes</Eyebrow>

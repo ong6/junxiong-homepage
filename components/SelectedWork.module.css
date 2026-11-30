@@ -201,12 +201,13 @@
 	line-height: 1.65;
 }
 
+/* Follows Recent writing, so it takes the full section gap (64/96). */
 .also {
-	margin-top: 2rem;
+	margin-top: 4rem;
 }
 @media screen and (min-width: 768px) {
 	.also {
-		margin-top: 3rem;
+		margin-top: 6rem;
 	}
 }
 .alsoHeading {

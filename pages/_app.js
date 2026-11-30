@@ -10,6 +10,7 @@ import { ThemeFollower } from "../lib/themeChoice";
 import Layout from "../components/layouts/Main";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import Clarity from "../components/Clarity";
 import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import Head from "next/head";
 
@@ -48,6 +49,7 @@ function MyApp({ Component, pageProps, router }) {
 			</Layout>
 			<Analytics />
 			<SpeedInsights />
+			<Clarity />
 		</div>
 	);
 }

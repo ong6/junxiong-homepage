@@ -1,5 +1,19 @@
 [
 	{
+		"slug": "four-parts-of-an-ai-system",
+		"title": "Context, skills, prompt, tools: the four parts of an AI system",
+		"description": "A simple model for any AI system. What context, skills, the prompt and tools each do, how they differ, and the open-source tools and docs for each.",
+		"date": "2026-11-17",
+		"url": "https://notes.junxiong.dev/four-parts-of-an-ai-system",
+		"tags": [
+			"agents",
+			"skills",
+			"context",
+			"prompting",
+			"coding-agents"
+		]
+	},
+	{
 		"slug": "council-skill",
 		"title": "Hill-climb any deliverable with the /council skill",
 		"description": "council puts an agent's work in front of fresh reviewers that pick their own metrics, score it out of 10 and send it back until it passes.",

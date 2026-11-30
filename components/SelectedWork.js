@@ -170,7 +170,7 @@ function Elsewhere() {
 			</h2>
 			{/* Links out grammar: the arrow ends each row flush with its rule;
 			    columns sit 24px apart instead of padding the rows. Notes moved to
-			    Recent writing above, so three rows fill three columns. */}
+			    Recent writing in the project section, so three rows fill three columns. */}
 			<div className={styles.elsewhereGrid}>
 				{elsewhereLinks.map((item, index) => {
 					const Anchor = item.external ? "a" : NextLink;
@@ -199,7 +199,7 @@ function Elsewhere() {
 	);
 }
 
-export default function SelectedWork() {
+export default function SelectedWork({ notes }) {
 	return (
 		<>
 			<section id="work" aria-labelledby="work-heading" className={styles.section}>
@@ -212,6 +212,10 @@ export default function SelectedWork() {
 					<CompozeCard />
 				</div>
 
+				{/* Recent writing sits between the lead projects and Also building
+				    (owner, 2026-11-30), inside #work so the cabinet stays one region. */}
+				<RecentWriting notes={notes} />
+
 				<div className={styles.also}>
 					<h2 className={`ui-heading ${styles.alsoHeading}`}>Also building</h2>
 					<div className={styles.alsoGrid}>
@@ -222,7 +226,6 @@ export default function SelectedWork() {
 				</div>
 			</section>
 
-			<RecentWriting />
 			<Elsewhere />
 		</>
 	);

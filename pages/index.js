@@ -5,6 +5,8 @@ import SelectedWork from "../components/SelectedWork";
 import OutArrow from "../components/OutArrow";
 import { Eyebrow, LANDING_TITLE } from "../components/ArticleParts";
 import styles from "../styles/Home.module.css";
+import { NOTES } from "../lib/notes";
+import { fetchNotes } from "../lib/notesFeed.mjs";
 
 function Introduction() {
 
@@ -77,11 +79,24 @@ function Introduction() {
 	);
 }
 
-export default function Home() {
+export default function Home({ notes }) {
 	return (
 		<Layout animate={false}>
 			<Introduction />
-			<SelectedWork />
+			<SelectedWork notes={notes} />
 		</Layout>
 	);
+}
+
+// Recent writing follows the notes feed: the page is rebuilt at most hourly
+// (ISR), so a new note shows up within the hour without a deploy. If the feed
+// is down or slow, the committed snapshot stands in.
+export async function getStaticProps() {
+	let notes = NOTES;
+	try {
+		notes = await fetchNotes();
+	} catch (error) {
+		console.warn(`Recent writing: using the snapshot (${error.message})`);
+	}
+	return { props: { notes: notes.slice(0, 4) }, revalidate: 3600 };
 }

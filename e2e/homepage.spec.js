@@ -60,7 +60,7 @@ for (const width of [390, 1440]) {
 			}
 
 			// Recent writing: the four newest notes as links out, then all notes,
-			// between Also building and Around the site.
+			// between the lead projects and Also building.
 			const writing = page.getByRole("region", { name: "Recent writing" });
 			const rows = writing.getByRole("listitem");
 			await expect(rows).toHaveCount(4);
@@ -77,7 +77,7 @@ for (const width of [390, 1440]) {
 			await expect(allNotes).toHaveAttribute("href", "https://notes.junxiong.dev");
 			expect((await allNotes.boundingBox()).height).toBeGreaterThanOrEqual(43.9);
 			const order = await page.evaluate(() =>
-				["Also building", "Recent writing", "Around the site"].map((name) =>
+				["Selected work", "Recent writing", "Also building"].map((name) =>
 					[...document.querySelectorAll("h2")].find((h) => h.textContent.trim() === name).getBoundingClientRect().top,
 				),
 			);
