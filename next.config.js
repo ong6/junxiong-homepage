@@ -12,16 +12,15 @@ const LONG_CACHE = "public, max-age=86400, stale-while-revalidate=604800";
 //                theme) and style attributes
 //   img-src      next/image, data: for blur placeholders
 //   font-src     next/font self-hosts Google Fonts
-//   connect-src  Analytics and Speed Insights beacons; Microsoft Clarity
-//                (script, beacons and its c.bing.com sync pixel) in all three
+//   connect-src  Analytics and Speed Insights beacons
 //   frame-src    YouTube and Figma embeds in Archive entries (/works)
 const CSP = [
 	"default-src 'self'",
-	"script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://va.vercel-scripts.com https://*.clarity.ms https://c.bing.com",
+	"script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://va.vercel-scripts.com",
 	"style-src 'self' 'unsafe-inline'",
-	"img-src 'self' data: blob: https://*.clarity.ms https://c.bing.com",
+	"img-src 'self' data: blob:",
 	"font-src 'self'",
-	"connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com https://*.clarity.ms https://c.bing.com",
+	"connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com",
 	"frame-src https://www.youtube.com https://www.youtube-nocookie.com https://embed.figma.com https://www.figma.com",
 	"object-src 'none'",
 	"base-uri 'self'",
