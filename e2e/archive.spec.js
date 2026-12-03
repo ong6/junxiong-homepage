@@ -1,8 +1,7 @@
 const { expect, test } = require("@playwright/test");
 
 // The Archive (/works): every entry opens in place as a native disclosure,
-// /works#<slug> opens and shows it, and the old /works/<slug> pages redirect
-// there. Media loads only when a row opens.
+// /works#<slug> opens and shows it. Media loads only when a row opens.
 
 const header = (page) => page.locator('nav[aria-label="Site"]').evaluate((nav) => nav.getBoundingClientRect().bottom);
 
@@ -83,15 +82,9 @@ test("without JavaScript the anchor still lands on the row", async ({ browser })
 	await context.close();
 });
 
-test("an old /works/<slug> page redirects to its row", async ({ page, request }) => {
+test("old /works/<slug> pages are gone, not redirected", async ({ request }) => {
 	const response = await request.get("/works/vitalvision", { maxRedirects: 0 });
-	expect(response.status()).toBe(308);
-	expect(response.headers().location).toBe("/works#vitalvision");
-	await page.setViewportSize({ width: 1440, height: 900 });
-	await page.goto("/works/vitalvision");
-	await expect(page).toHaveURL(/\/works#vitalvision$/);
-	await expect(page.locator("details#vitalvision")).toHaveAttribute("open", "");
-	await expectInView(page, "vitalvision");
+	expect(response.status()).toBe(404);
 });
 
 test("the list loads its thumbnails only; a row's media loads when it opens", async ({ page }) => {

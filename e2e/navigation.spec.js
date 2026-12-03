@@ -192,8 +192,9 @@ for (const theme of ["light", "dark"]) {
 	}
 }
 
-test("/assets redirects permanently to the uipack gallery", async ({ request }) => {
-	const res = await request.get("/assets", { maxRedirects: 0 });
-	expect(res.status()).toBe(308);
-	expect(res.headers().location).toBe("https://ui.junxiong.dev/gallery");
+test("retired routes 404 instead of redirecting", async ({ request }) => {
+	for (const path of ["/assets", "/skillpack", "/skill-eval-pack", "/jobforge"]) {
+		const res = await request.get(path, { maxRedirects: 0 });
+		expect(res.status(), path).toBe(404);
+	}
 });

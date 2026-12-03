@@ -181,16 +181,10 @@ test("Engine v1 captions set step numbers in Plex Mono, never as circled-digit g
 	expect(mark.size).toBeGreaterThanOrEqual(12);
 });
 
-test("old version routes redirect to their Engine v1 section", async ({ page }) => {
-	for (const [from, to] of [
-		["/trading-engine/v1/1.1", "1-1"],
-		["/trading-engine/v1/1.3", "1-3"],
-		["/trading-engine/v1/1.8", "1-8"],
-		["/trading-engine/v4", "1-4"],
-		["/trading-engine/v5", "1-5"],
-	]) {
-		await page.goto(from);
-		await expect(page).toHaveURL(new RegExp(`/trading-engine/v1#${to}$`));
+test("an Engine v1 section link lands on its section", async ({ page }) => {
+	for (const to of ["1-1", "1-3", "1-4", "1-8"]) {
+		await page.goto("about:blank"); // a fresh landing each time, not an in-page hash change
+		await page.goto(`/trading-engine/v1#${to}`);
 		// The page scrolls (smoothly) to the section, which lands under the sticky nav
 		// and stays there while the figures it passed mount.
 		const top = () => page.locator(`[id="${to}"]`).evaluate((h) => Math.round(h.getBoundingClientRect().top));
@@ -201,4 +195,7 @@ test("old version routes redirect to their Engine v1 section", async ({ page }) 
 	}
 	const res = await page.request.get("/trading-engine/v1", { maxRedirects: 0 });
 	expect(res.status()).toBe(200);
+	for (const old of ["/trading-engine/v1/1.1", "/trading-engine/v4"]) {
+		expect((await page.request.get(old, { maxRedirects: 0 })).status()).toBe(404);
+	}
 });

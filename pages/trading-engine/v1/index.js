@@ -17,8 +17,7 @@ import { ERAS, VERSIONS } from "../../../lib/tradingVersions";
 import styles from "../../../styles/TradingEngineV1.module.css";
 
 // Engine v1 as one page: the eight updates newest first (1.8 down to 1.1), each an h2
-// section with a stable id ("1-1" … "1-8", the targets of the old /v1/1.N
-// redirects), its dates, a short write-up, its diagram and its facts in a
+// section with a stable id ("1-1" … "1-8"), its dates, a short write-up, its diagram and its facts in a
 // disclosure. The copy is cut down from the eight update pages this replaced
 // (2026-11-15), which cited their sources:
 //   1.1 docs/history/buildlog-2026-07-15-to-2026-09-17.md (59–363), commit ead678e

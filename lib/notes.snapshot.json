@@ -1,5 +1,19 @@
 [
 	{
+		"slug": "80-20-this",
+		"title": "\"80/20 this\" is the best prompt I don't need a skill for",
+		"description": "Two words get an agent to rank the work by payoff and cut the rest. Why it works, and why wrapping it in a skill would add cost and no gain.",
+		"date": "2026-12-01",
+		"url": "https://notes.junxiong.dev/80-20-this",
+		"tags": [
+			"prompting",
+			"skills",
+			"agents",
+			"evals",
+			"claude-code"
+		]
+	},
+	{
 		"slug": "four-parts-of-an-ai-system",
 		"title": "Context, skills, prompt, tools: the four parts of an AI system",
 		"description": "A simple model for any AI system. What context, skills, the prompt and tools each do, how they differ, and the open-source tools and docs for each.",

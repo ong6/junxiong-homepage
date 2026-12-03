@@ -24,8 +24,7 @@ for (const id of workSlugs) {
 ledger.sort((a, b) => b.year.localeCompare(a.year));
 
 // /works#<slug> opens that entry and brings it under the fixed header: on
-// load, on a hash change and on an in-app link to a hash. The old
-// /works/<slug> pages redirect here (next.config.js).
+// load, on a hash change and on an in-app link to a hash.
 const slugFromHash = () => {
 	const slug = decodeURIComponent(window.location.hash.slice(1));
 	return Object.hasOwn(works, slug) ? slug : null;

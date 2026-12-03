@@ -44,29 +44,6 @@ module.exports = {
 				destination: "https://junxiong.dev/:path*",
 				permanent: true,
 			},
-			{ source: "/skill-eval-pack", destination: "/skillsmith", permanent: true },
-			{ source: "/skillpack", destination: "/skills", permanent: true },
-			// Archive entries open in place on /works; their old pages land on the row.
-			{ source: "/works/:slug", destination: "/works#:slug", permanent: true },
-			// Engine v1 is one page with a section per update (ids 1-1 … 1-8). The update pages
-			// /v1/1.N and the older v3–v7 pages redirect to their section; /v2 is the Engine v2 page.
-			...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({
-				source: `/trading-engine/v1/1.${n}`,
-				destination: `/trading-engine/v1#1-${n}`,
-				permanent: true,
-			})),
-			...[3, 4, 5, 6, 7].map((n) => ({
-				source: `/trading-engine/v${n}`,
-				destination: `/trading-engine/v1#1-${n}`,
-				permanent: true,
-			})),
-			// The asset browser moved to the uipack docs site.
-			{ source: "/assets", destination: "https://ui.junxiong.dev/gallery", permanent: true },
-			{
-				source: "/jobforge",
-				destination: "https://github.com/ong6/skills/tree/main/skills/interview-prep",
-				permanent: true,
-			},
 		];
 	},
 	async headers() {
